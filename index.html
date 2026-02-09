@@ -1,0 +1,134 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Bites</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<style>
+body{
+  margin:0;
+  font-family:'Raleway',sans-serif;
+  background: url('./background.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+.overlay{
+  background: transparent; /* kein weißer Layer mehr */
+  min-height:100vh;
+  padding:20px;
+}
+header{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+  background:#fff;                 /* weißer Hintergrund */
+  padding:12px 20px;
+  border-radius:16px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+header img{height:80px;}
+header h1{font-family:'Bebas Neue',cursive;font-size:48px;margin:0;color:#000;}
+header span{font-size:16px;color:#000;}
+.container{max-width:900px;margin:auto;}
+.card{
+  background:rgba(255,255,255,0.80);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.15);
+}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+.whatsapp-button{
+  display:block;
+  background:#25D366;
+  color:#fff;
+  text-align:center;
+  padding:14px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:600;
+  margin-top:10px;
+}
+</style>
+</head>
+<body>
+<div class="overlay">
+<header>
+  <img src="logo.png" alt="Pet Bites">
+  <div>
+    <h1>Pet Bites</h1>
+    <span id="subtitle"></span>
+  </div>
+</header>
+
+<div class="container">
+
+<div class="card" id="intro"></div>
+
+<div class="products">
+  <div class="card" id="p1"></div>
+  <div class="card" id="p2"></div>
+  <div class="card" id="p3"></div>
+  <div class="card" id="p4"></div>
+  <div class="card" id="p5"></div>
+</div>
+
+<div class="card" id="delivery"></div>
+
+<div class="card">
+  <a id="whatsapp-btn" href="#" class="whatsapp-button">Order via WhatsApp</a>
+</div>
+
+</div>
+</div>
+
+<script>
+const userLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+const lang = userLang.startsWith('es') ? 'es' : 'en';
+
+const content = {
+  es:{
+    subtitle:"Snacks naturales. Ingredientes honestos. Mascotas felices.",
+    intro:"Snacks naturales para perros y gatos. Trabajamos exclusivamente con productos 100% naturales, sin aditivos, sin conservantes, sin colorantes ni químicos. Cada snack contiene un solo ingrediente y está cuidadosamente deshidratado para conservar todos sus nutrientes, sabor y beneficios naturales. Ideal para una alimentación más sana, consciente y natural.  Ofrecemos entrega a domicilio en la ciudad, o ven a conocerlos personalmente en el Mercado Organico de La Paz. ",
+    p1:"<h3>Hígado de res</h3><p>Rico en hierro, zinc, vitaminas A, B y proteínas naturales. Fortalece el sistema inmunológico, mejora la energía, la vitalidad y la salud general de tu mascota.</p><strong>Bolsa de 100 g - 120 Pesos</strong>",
+    p2:"<h3>Corazón de res</h3><p>Proteína magra de alta calidad, rica en taurina y minerales esenciales. Ayuda al desarrollo muscular, la salud cardiovascular y la resistencia física.</p><strong>Bolsa de 90 g - 120 Pesos</strong>",
+    p3:"<h3>Molleja de pollo</h3><p>Fuente natural de proteína fácil de digerir. Ideal para estómagos sensibles, cachorros y mascotas con digestión delicada.</p><strong>Bolsa de 90 g - 120 Pesos</strong>",
+    p4:"<h3>Patas de pollo</h3><p>Altas en colágeno, glucosamina y condroitina. Fortalecen articulaciones, huesos y movilidad, especialmente en mascotas adultas.</p><strong>Bolsa de 4 piezas - 80 Pesos</strong>",
+    p5:"<h3>Chips de aleta de pescado</h3><p>Ricos en Omega 3 natural. Favorecen la salud de la piel, el brillo del pelaje, la función cerebral y el sistema cardiovascular.</p><strong>Bolsa de 90 g - 150 Pesos</strong>",
+    delivery:"<h3>Entrega a domicilio</h3><p>Realizamos entregas a domicilio en toda La Paz dos veces por semana, garantizando frescura, calidad y puntualidad en cada pedido.</p><ul><li>Martes</li><li>Sábado</li></ul><p>Pedidos por WhatsApp. Entrega directa a tu hogar.</p>",
+    whatsapp:"Hola Pet Bites, quiero hacer un pedido de snacks naturales para mascotas."
+  },
+  en:{
+    subtitle:"Natural snacks. Honest ingredients. Happy pets.",
+    intro:"Natural snacks for dogs and cats. We work exclusively with 100% natural products, without additives, preservatives, colorants or chemicals. Each snack contains one single ingredient and is carefully dehydrated to preserve all nutrients, flavor and natural benefits. Ideal for a healthier, more conscious and natural nutrition. We offer home delivery thoughout the city, or meet us in person at the Organic Market in La Paz. ",
+    p1:"<h3>Beef liver</h3><p>Rich in iron, zinc, vitamin A, B-complex and natural proteins. Supports immunity, energy levels and overall health.</p><strong>100 g bag - 120 Pesos</strong>",
+    p2:"<h3>Beef heart</h3><p>High-quality lean protein, rich in taurine and essential minerals. Supports muscle development, heart health and physical endurance.</p><strong>90 g bag - 120 Pesos</strong>",
+    p3:"<h3>Chicken gizzard</h3><p>Natural protein source, easy to digest. Ideal for sensitive stomachs, puppies and delicate digestion.</p><strong>90 g bag - 120 Pesos</strong>",
+    p4:"<h3>Chicken feet</h3><p>High in collagen, glucosamine and chondroitin. Supports joints, bones and mobility, especially for adult pets.</p><strong>4 pieces bag - 80 Pesos</strong>",
+    p5:"<h3>Fish fin chips</h3><p>Rich in natural Omega 3. Supports skin health, shiny coat, brain function and cardiovascular system.</p><strong>90 g bag - 150 Pesos</strong>",
+    delivery:"<h3>Home delivery</h3><p>We offer home delivery across La Paz twice a week, ensuring freshness, quality and reliability for every order.</p><ul><li>Tuesday</li><li>Saturday</li></ul><p>Orders via WhatsApp. Direct delivery to your home.</p>",
+    whatsapp:"Hi Pet Bites, I would like to place an order for pet treats."
+  }
+};
+
+const c = content[lang];
+
+document.getElementById('subtitle').innerText = c.subtitle;
+document.getElementById('intro').innerHTML = c.intro;
+document.getElementById('p1').innerHTML = c.p1;
+document.getElementById('p2').innerHTML = c.p2;
+document.getElementById('p3').innerHTML = c.p3;
+document.getElementById('p4').innerHTML = c.p4;
+document.getElementById('p5').innerHTML = c.p5;
+document.getElementById('delivery').innerHTML = c.delivery;
+
+const whatsappNumber = "526122040651"; // <-- hier echte Nummer einsetzen
+const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(c.whatsapp)}`;
+document.getElementById("whatsapp-btn").setAttribute("href", whatsappLink);
+</script>
+</body>
+</html>
+
